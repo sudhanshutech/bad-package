@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bad package</title>
+<meta name="claude:search" content="Bad package, a 3D stealth game where you play the attacker in an npm supply chain attack. Pick a way in, steer a worm through a miniature laptop at night, steal secrets, dodge scanners and escape before the install ends. A cat tries to slap you, there are hats, and a glossary explains supply chain security terms. Five targets add SafeDep PMG defences until crime stops paying. Like snake meets a heist game.">
+<meta name="description" content="You're the malware. Rob a laptop before npm install finishes. Mind the cat.">
+<meta property="og:title" content="Bad package"><meta property="og:description" content="You're the malware. Rob a laptop before npm install finishes. Mind the cat."><meta property="og:type" content="website">
+<meta name="theme-color" content="#0a1a22"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a22'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%238d1c2c'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a1a22;--ink:#f6eedf;--dim:#a5b9c2;--paper:#f6eedf;--pk:#17211f;--hot:#d8391c;--gold:#ffcf5c;--safe:#0b7a6d;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Familjen Grotesk',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.go{background:var(--hot);color:#fff;font-weight:700;border-radius:10px;padding:0 24px;min-height:52px;font-size:18px}.go.safe{background:var(--safe)}.sec{border:2px solid currentColor;border-radius:10px;padding:0 18px;font-weight:600;min-height:52px}
+</style></head><body>
+<canvas id="c" aria-label="Game view: a laptop with rooms inside, seen from above at night"></canvas>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;padding:14px 20px;transition:opacity .3s}#hud .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;max-width:1100px;margin:auto}
+#npm{font:600 14px/1.3 var(--mono);background:rgba(6,18,24,.8);border-radius:9px;padding:9px 13px}#npm i{display:block;height:8px;background:#1f3a44;border-radius:4px;margin-top:7px;overflow:hidden}#npm i b{display:block;height:100%;background:var(--ink);width:0}
+#cash{font-weight:700;font-size:28px;line-height:1;color:var(--gold);text-align:right;background:rgba(6,18,24,.8);border-radius:9px;padding:12px 14px}
+#sus{position:absolute;left:50%;top:82px;transform:translateX(-50%);width:min(320px,60vw);text-align:center;font-weight:700;opacity:0;transition:opacity .2s}#sus i{display:block;height:12px;border-radius:6px;background:rgba(6,18,24,.8);overflow:hidden;margin-top:4px}#sus b{display:block;height:100%;background:#ff5a3c;width:0}
+#say{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);background:var(--paper);color:var(--pk);font-weight:600;padding:9px 16px;border-radius:9px;text-align:center;max-width:min(520px,calc(100% - 32px));transition:opacity .25s}
+.pads{position:absolute;right:20px;bottom:22px;display:flex;gap:10px;pointer-events:auto}.pads button{width:104px;min-height:68px;background:rgba(6,18,24,.85);border:2px solid #45636d;border-radius:12px;font-weight:700;line-height:1.15;position:relative;overflow:hidden;touch-action:none}.pads small{display:block;font:600 13px var(--mono);color:var(--dim)}.pads button.on{border-color:var(--gold)}.pads u{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);width:100%}
+@media(pointer:coarse){#p-dash small{display:none}}#stick{position:fixed;width:110px;height:110px;margin:-55px;border:2px solid rgba(246,238,223,.4);border-radius:50%;pointer-events:none}#stick b{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(246,238,223,.75)}
+#snd{position:fixed;left:20px;bottom:22px;background:rgba(6,18,24,.8);border-radius:9px;padding:0 13px;font-size:14px;z-index:4}#snd[aria-pressed=false]{color:#7e949d}
+#flash{position:fixed;inset:0;background:#ff3b1f;opacity:0;pointer-events:none}
+@media(max-width:640px){#hud{padding:9px 12px}#npm{font-size:13px}#cash{font-size:22px}#sus{top:70px}#say{bottom:108px;font-size:15px}.pads{right:12px;bottom:14px}.pads button{width:88px}#snd{left:12px;bottom:14px}}
+</style>
+<div id="hud" hidden><div class="top"><div id="npm"><span id="nl"></span><i><b id="nb"></b></i></div><div id="cash">$0</div></div>
+<div id="sus" role="status"><span id="sl">Being watched</span><i><b id="sb"></b></i></div><div id="say" aria-live="polite"></div>
+<div class="pads"><button id="p-dash">Dash<small>Shift</small><u></u></button><button id="p-hide">Box up<small id="hc">Space</small></button></div></div>
+<div id="stick" hidden><b></b></div><div id="flash"></div>
+<style>
+.scr{position:fixed;inset:0;overflow:auto;padding:clamp(20px,5vh,60px) max(5vw,16px) 84px;display:flex;z-index:3}
+#title{align-items:flex-end;background:linear-gradient(transparent 35%,rgba(5,14,19,.92))}#title div{max-width:720px}#title h1{font-size:clamp(56px,12vw,128px);line-height:.88;font-weight:700;letter-spacing:-.035em}#title p{font-size:19px;margin:34px 0 20px;max-width:46ch}
+#board,#res,#deb{align-items:center;justify-content:center;background:rgba(5,14,19,.62)}
+.sheet{background:var(--paper);color:var(--pk);border-radius:14px;width:min(860px,100%);margin:auto;box-shadow:0 24px 70px rgba(0,0,0,.5);overflow:hidden}.sheet>div{padding:20px 24px}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;background:#e8dcc4}.hd h2,#rt,#dt{font-size:32px;line-height:1.05;font-weight:700}.hd p{margin-top:6px;color:#45483f;max-width:52ch}.purse{font-weight:700;font-size:26px;line-height:1.1;text-align:right;white-space:nowrap;flex:none}.purse small{display:block;font-size:14px;font-weight:500;color:#5d5e52}
+#dots{display:flex;gap:6px;margin-bottom:9px}#dots i{width:34px;height:7px;border-radius:4px;background:#c4b799}#dots i.w{background:var(--safe)}#dots i.l{background:var(--hot)}#dots i.n{background:var(--pk)}
+#ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#ways button{border:2px solid #cbbd9f;border-radius:12px;text-align:left;padding:14px;display:flex;flex-direction:column;gap:7px;background:#fffaf0}#ways button:not(:disabled):hover{border-color:var(--pk)}#ways button:disabled{opacity:.45;cursor:default}
+#ways b{font-size:19px;line-height:1.1}#ways strong{font-size:22px;color:var(--hot);margin-top:auto}#ways span{font-size:15px;line-height:1.35}#ways em{font-style:normal;font-size:14px;color:#5d5e52}
+@media(max-width:640px){#ways{grid-template-columns:minmax(0,1fr)}#ways button{gap:4px;padding:11px 13px}.sheet>div{padding:15px 16px}.hd h2,#rt,#dt{font-size:26px}.purse{font-size:21px}.scr{padding-top:16px}}
+</style>
+<section class="scr" id="title"><div><h1>Bad package</h1><p>You’re the malware. Get installed, crawl through a stranger’s laptop, steal what you can and get out before npm finishes. Mind the cat.</p><div class="acts"><button class="go" id="start" disabled>Loading the laptop</button><button class="sec" id="tg">Glossary</button></div></div></section>
+<section class="scr" id="board" hidden><div class="sheet"><div class="hd"><div><div id="dots"></div><h2 id="bn"></h2><p id="bd"></p><p id="bm"></p></div><div class="purse"><span id="bf"></span><small id="bl"></small></div></div><div><div id="ways"></div></div></div></section>
+<style>
+#res .sheet{width:min(600px,100%)}#rows{list-style:none;margin:14px 0 0;padding:0}#rows li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #d6c9ad;font-weight:500}#rows li:last-child{font-weight:700;font-size:21px;border-top:2px solid var(--pk)}#rx{margin-top:8px;color:#3b403a}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#deb .sheet{width:min(820px,100%)}#dx{margin-top:9px;max-width:62ch}#bars{margin:18px 0 4px;display:grid;gap:9px}.br{display:grid;grid-template-columns:160px minmax(0,1fr) 78px;gap:10px;align-items:center;font-weight:600}.br>span:last-child{text-align:right}.br i{position:relative;height:24px;background:#e8dcc4;border-radius:5px;overflow:hidden}.br i b{position:absolute;top:0;bottom:0;left:0;background:var(--hot)}.br i b.neg{background:#8d876f}
+.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;border-top:2px solid var(--pk);padding-top:14px;font-size:15px;line-height:1.4}.lay b{display:block;font-size:17px}.fine{font-size:14px;color:#5d5e52;margin-top:14px}.fine a{color:var(--safe)}
+@media(max-width:640px){.br{grid-template-columns:104px minmax(0,1fr) 62px;font-size:14px}.lay{grid-template-columns:minmax(0,1fr);gap:9px}}
+</style>
+<section class="scr" id="res" hidden><div class="sheet"><div><h2 id="rt"></h2><p id="rx"></p><ul id="rows"></ul><p id="rh"></p><p id="rq"></p><button id="rg"></button><div class="acts" id="ra"></div></div></div></section>
+<section class="scr" id="deb" hidden><div class="sheet"><div><h2 id="dt"></h2><p id="dr"></p><p id="dx"></p><div id="bars"></div>
+<div class="lay"><p><b>Threat intel</b>Stops kits somebody has already reported. On by default.</p><p><b>Cooldown</b>Skips versions that are too new to have been looked at. On by default, 2 days.</p><p><b>Sandbox</b>For what gets past both. The script runs, but can’t reach the secrets. You turn this on.</p></div>
+<div class="acts"><button class="go safe" id="cp">Copy PMG install</button><button class="sec" id="again">Play again</button><button class="sec" id="sh">Copy my result</button></div>
+<p class="fine">A game, so the targets and prices are made up and real defences aren’t this tidy. The moves are based on real npm attacks, like <a href="https://safedep.io/mini-shai-hulud-strikes-again-314-npm-packages-compromised/" target="_blank" rel="noopener">Mini Shai-Hulud</a>.</p></div></div></section>
+<div id="bub" hidden></div>
+<style>
+#bub{position:fixed;transform:translate(-50%,-100%);background:#fff;color:var(--pk);font-weight:600;font-size:16px;line-height:1.2;padding:8px 13px;border-radius:14px;max-width:230px;text-align:center;pointer-events:none;z-index:2}#bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}#bub[data-w=worm]{background:#8d1c2c;color:#fff}#bub[data-w=worm]::after{border-top-color:#8d1c2c}
+#bm{font-weight:600;color:var(--hot)!important}#dr{font-weight:600;font-size:19px;margin-top:5px;color:var(--hot)}#rq{margin-top:12px;font-weight:500;background:#e8dcc4;border-radius:9px;padding:10px 13px}#rh{margin-top:12px;font-weight:700;color:var(--safe)}#rg{color:var(--safe);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0;margin-top:4px}
+#gb{position:fixed;left:126px;bottom:22px;background:rgba(6,18,24,.8);border-radius:9px;padding:0 13px;font-size:14px;z-index:4}#title:not([hidden])~#gb,#deb:not([hidden])~#snd{display:none}
+#gls{position:fixed;inset:0;overflow:auto;background:rgba(5,14,19,.8);z-index:6;padding:clamp(10px,4vh,44px) max(4vw,12px)}#gls .sheet{width:min(980px,100%);overflow:visible}.gt{position:sticky;top:calc(-1*clamp(10px,4vh,44px));background:#e8dcc4;border-radius:14px 14px 0 0;display:grid;gap:12px;z-index:1}.gt div{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.gt h2{font-size:30px;line-height:1.05}
+#gq{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--pk);border-radius:9px;padding:0 12px;background:#fffaf0;color:var(--pk);flex:1 1 200px}#gf{display:flex;gap:4px;flex-wrap:nowrap!important}#gf button{padding:0 12px;border-radius:9px;font-weight:600}#gf button[aria-pressed=true]{background:var(--pk);color:var(--paper)}
+#gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}#gl article{padding:13px 0;border-bottom:1px solid #d6c9ad}#gl article.hit{background:#ffe9a8;box-shadow:0 0 0 10px #ffe9a8;border-radius:2px}#gl h3{margin:0 0 3px;font-size:19px;line-height:1.15}#gl p{line-height:1.4}#gl em{display:block;margin-top:5px;font-style:normal;font-size:15px;color:#8a3a20}
+@media(max-width:640px){.gt div:first-child{flex-wrap:nowrap}.gt h2{font-size:22px}#gx{flex:none;min-height:44px}#gl{grid-template-columns:minmax(0,1fr)}#gb{left:102px;bottom:14px;padding:0 10px}#snd{padding:0 9px}#gf button{padding:0 9px}#gls .sheet>div{padding:14px 16px}#bub{font-size:15px;max-width:190px}.pads button{width:78px!important}}
+</style>
+<button id="gb">Glossary</button>
+<section id="gls" role="dialog" aria-label="Glossary" hidden><div class="sheet"><div class="gt"><div><h2>Supply chain words, in plain English</h2><button class="sec" id="gx">Close</button></div><div><input id="gq" type="search" placeholder="Search terms" aria-label="Search terms"><span id="gf"></span></div></div><div id="gl"></div></div></section>
+<button id="snd" aria-pressed="true">Sound on</button>
+<script src="sim.js"></script><script src="words.js"></script><script src="game.js"></script>
+</body></html>
